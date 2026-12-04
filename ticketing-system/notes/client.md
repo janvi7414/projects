@@ -73,8 +73,34 @@ here onFilterChange is the props from parent Home to child Sidebar and child is 
 - pointer-events-none this is for span that on click, hover, etc events are valid on the label text appearing
 - overflow-y: auto is content overflows gives scrollbar
 - shrink-0 does not shrink has same size shrink-1 can shrink
+- "if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
+    setIsCollapsed(true)
+}
+"
+  sidebarRef.current → This is a reference to the sidebar DOM element.
+
+  !sidebarRef.current.contains(event.target) → Checks if the element that was clicked (event.target) is outside the sidebar.
+- ref={sidebarRef} to tell react this aside element is the sidebar so that react checks if the click is outside the sidebar or not
 - 
 
+
+
+
+# CreateTicket.jsx
+- "  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
+  }" here [] means key ...formData is a spread operator used to keep already set values and adds new values to the keys present. here formData is like a map which has key-value pairs already defined we set key with e.target.name e.g. email and value to it is set using e.target.value e.g. abc@gmail.com"
+  - variant="contained" this is MUI prop, gives the button a solid background
+  -  label="Status" to tell MUI to leave some space for label
+  - "{new Date(ticket.date).toLocaleDateString(
+                          "en-IN",
+                          {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          }
+                        )}" 
+here "ticket.date" is the date of ticket creation, "Date" is builtin js object(class) to work with dates and times, "new Date()" is used to make new object of Date, ".toLocalDateString()" is one of the methods provided by Date
 
 
 ## UI

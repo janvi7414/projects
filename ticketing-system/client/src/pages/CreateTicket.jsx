@@ -11,8 +11,10 @@ import {
   FormControl,
   InputLabel,
   Box,
+  OutlinedInput,
 } from "@mui/material"
-import { AlertCircle, CheckCircle2 } from "lucide-react"
+import { AlertCircle, AlignStartVertical, CheckCircle2 } from "lucide-react"
+import axios from "axios"
 
 export default function CreateTicket() {
   const [formData, setFormData] = useState({
@@ -23,16 +25,40 @@ export default function CreateTicket() {
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log("Ticket submitted:", formData)
-    setIsSubmitted(true)
+try{
+  
+  const token = localStorage.getItem("token");
+  if (!token) {
+    AlignStartVertical("You must be logged in to create a ticket");
+    return;
+  } 
+  const res = await axios.post("http://localhost:5000/api/tickets", formData,
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setIsSubmitted(false)
-      setFormData({ title: "", description: "", priority: "medium", status: "open" })
-    }, 3000)
+
+  console.log("Saved ticket:", res.data)
+  setIsSubmitted(true)
+
+  setTimeout(() => {
+    setIsSubmitted(false)
+    setFormData({
+       title: "",
+       description: "",
+       priority: "medium",
+       status: "open" })
+  }, 3000)
+
+}catch(err){
+  console.error("Ticket creation failed:", err.response?.data || err.message)
+}
   }
 
   const handleChange = (e) => {
@@ -41,8 +67,6 @@ export default function CreateTicket() {
 
   return (
     <>
-      <Navbar />
-      <main className="min-h-screen pt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="mb-8">
             <h1 className="text-4xl font-bold mb-2">Create Ticket</h1>
@@ -58,10 +82,10 @@ export default function CreateTicket() {
           )}
 
           {/* Ticket Form */}
-          <Card className="p-8 rounded-lg bg-card border border-border space-y-6">
+          <Card className="p-8 rounded-lg  border border-border space-y-6">
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Title */}
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+
                 <TextField
                   fullWidth
                   label="Ticket Title"
@@ -70,10 +94,9 @@ export default function CreateTicket() {
                   value={formData.title}
                   onChange={handleChange}
                   placeholder="Brief description of the issue"
-                  className="rounded-lg"
+                  className="rounded-lg "
                 />
 
-                {/* Description */}
                 <TextField
                   fullWidth
                   label="Description"
@@ -87,12 +110,13 @@ export default function CreateTicket() {
                   className="rounded-lg"
                 />
 
-                <Box className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Priority */}
+                <Box className="grid grid-cols-1 md:grid-cols-2 gap-6 ">
+             
                   <FormControl fullWidth required className="rounded-lg">
                     <InputLabel id="priority-label">Priority</InputLabel>
                     <Select
                       labelId="priority-label"
+                      label="Priority"
                       name="priority"
                       value={formData.priority}
                       onChange={handleChange}
@@ -104,11 +128,12 @@ export default function CreateTicket() {
                     </Select>
                   </FormControl>
 
-                  {/* Status */}
+       
                   <FormControl fullWidth required className="rounded-lg">
                     <InputLabel id="status-label">Status</InputLabel>
                     <Select
                       labelId="status-label"
+                      label="Status"
                       name="status"
                       value={formData.status}
                       onChange={handleChange}
@@ -121,7 +146,7 @@ export default function CreateTicket() {
                   </FormControl>
                 </Box>
 
-                {/* Info Box */}
+                
                 <Box className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-start gap-3">
                   <AlertCircle className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
                   <Typography className="text-sm text-blue-500">
@@ -129,8 +154,8 @@ export default function CreateTicket() {
                   </Typography>
                 </Box>
 
-                {/* Buttons */}
-                <Box className="flex items-center gap-4">
+               
+                <Box className="flex items-center gap-4 ">
                   <Button
                     type="submit"
                     variant="contained"
@@ -152,7 +177,6 @@ export default function CreateTicket() {
             </CardContent>
           </Card>
         </div>
-      </main>
     </>
   )
 }

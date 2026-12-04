@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
-const ticketSchema = new mongoose.Schema({
+const ticketSchema = new mongoose.Schema(
+    {
     title:{
         type: String,
          required: true
@@ -16,7 +17,8 @@ const ticketSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        default: "Pending"
+        enum: ["Open", "in-progress", "closed"],
+        default: "Open",
     }
 },
 {
