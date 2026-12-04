@@ -5,7 +5,7 @@ const Navbar = () => {
   return (
     <div className=' flex flex-row font-medium bg-gray-200 gap-8 w-full justify-center mb-4 p-1.5 rounded-md'>
       <NavLink to="/">
-        Home
+        Home1
       </NavLink>
       <NavLink to="/pastes">
         All Pastes
