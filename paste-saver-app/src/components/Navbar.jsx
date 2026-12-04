@@ -8,7 +8,7 @@ const Navbar = () => {
         Home
       </NavLink>
       <NavLink to="/pastes">
-        All Pastes here
+        All Pastes
       </NavLink>
     </div>
   )
